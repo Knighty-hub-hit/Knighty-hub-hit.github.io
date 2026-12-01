@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>硕士申请清单 · DDL 与雅思</title>
+<style>
+  :root{
+    --bg:#eceff1; --surface:#ffffff; --ink:#131720; --ink2:#4c5563; --ink3:#79818f;
+    --line:#dde1e6; --line-soft:#e8ebee;
+    --ok:#0e7a5f; --ok-bg:#e3f2ec;
+    --no:#c22e22; --no-bg:#fbeae8;
+    --warn:#96690a; --warn-bg:#faf0d7;
+    --date:#131720;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1013; --surface:#171a1f; --ink:#f2f3f5; --ink2:#c0c6d0; --ink3:#8f97a5;
+      --line:#2b3038; --line-soft:#23272e;
+      --ok:#4cc9a6; --ok-bg:#12332a;
+      --no:#ff8d7e; --no-bg:#3b1e1a;
+      --warn:#eec25e; --warn-bg:#38300f;
+      --date:#f2f3f5;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-underline-offset:3px}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 18px 56px}
+
+  /* ---------- header ---------- */
+  header{margin-bottom:20px}
+  h1{font-size:clamp(26px,4.6vw,36px);font-weight:900;line-height:1.25;margin:0 0 8px;letter-spacing:.01em}
+  .sub{color:var(--ink2);font-size:15px;margin:0;max-width:720px}
+  .sub b{color:var(--ink)}
+  .me{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .me span{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;font-size:13.5px;color:var(--ink2)}
+  .me span b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .me span.hot{border-color:var(--no);color:var(--no);font-weight:700}
+  .me span.hot b{color:var(--no)}
+
+  /* ---------- table card ---------- */
+  .sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  thead th{font-size:12.5px;font-weight:700;color:var(--ink3);text-align:left;
+    padding:13px 18px 11px;border-bottom:1px solid var(--line);letter-spacing:.06em;white-space:nowrap}
+  tbody td{padding:16px 18px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:color-mix(in srgb, var(--ink) 2.5%, transparent)}
+  .c-school{width:19%}
+  .c-major{width:30%}
+  .c-ddl{width:23%}
+  .c-ielts{width:28%}
+  .school{font-weight:900;font-size:16px;line-height:1.4}
+  .school .en{display:block;font-weight:500;font-size:12px;color:var(--ink3);margin-top:2px}
+  .major{font-weight:700;font-size:15px;line-height:1.45}
+  .major .en{display:block;font-weight:400;font-size:12.5px;color:var(--ink3);margin-top:2px;line-height:1.5}
+  .ddl-date{font-weight:900;font-size:17px;color:var(--date);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ddl-round{font-size:13px;color:var(--ink2);margin-top:1px}
+  .ddl-note{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.55}
+  .days{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;border-radius:999px;padding:2.5px 9px;
+    background:var(--ok-bg);color:var(--ok);font-variant-numeric:tabular-nums}
+  .days.soon{background:var(--no-bg);color:var(--no)}
+  .days.mid{background:var(--warn-bg);color:var(--warn)}
+  .days.done{background:var(--line-soft);color:var(--ink3)}
+  .req{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  .req-note{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.55}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1.5px 7px;margin-top:7px;white-space:nowrap}
+  .tag.ok{background:var(--ok-bg);color:var(--ok)}
+  .tag.no{background:var(--no-bg);color:var(--no)}
+  .tag.warn{background:var(--warn-bg);color:var(--warn)}
+  tr.done-row td{opacity:.62}
+  tr.done-row .ddl-date{font-size:15px}
+
+  /* ---------- notes ---------- */
+  .notes{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .notes h2{font-size:15px;font-weight:900;margin:0 0 10px}
+  .notes ul{margin:0;padding-left:19px;color:var(--ink2);font-size:13.5px}
+  .notes li{margin:6px 0}
+  .notes li b{color:var(--ink)}
+  .notes .red{color:var(--no);font-weight:700}
+
+  /* ---------- sources ---------- */
+  details.src{margin-top:16px;font-size:12.5px;color:var(--ink3)}
+  details.src summary{cursor:pointer;font-weight:700;color:var(--ink2);padding:6px 0;min-height:2.5rem}
+  details.src ul{margin:6px 0 0;padding-left:19px}
+  details.src li{margin:4px 0;word-break:break-all}
+  details.src a{color:var(--ink2)}
+  .foot{margin-top:18px;font-size:12.5px;color:var(--ink3)}
+
+  /* ---------- mobile: stack each row ---------- */
+  @media (max-width:720px){
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{padding:16px 18px 14px;border-bottom:1px solid var(--line-soft)}
+    tbody tr:last-child{border-bottom:none}
+    tbody td{border:none;padding:0}
+    td.c-school{margin-bottom:2px}
+    td.c-major{margin-bottom:10px}
+    td.c-ddl{margin-bottom:10px}
+    .ddl-date{font-size:19px}
+    .school{font-size:17px}
+  }
+  @media print{
+    body{background:#fff}
+    details.src{display:none}
+    .sheet,.notes{border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>硕士申请清单</h1>
+    <p class="sub">你要申请的 12 个项目，只留四列：<b>学校 · 专业 · 截止日期 · 雅思要求</b>，按你实际要赶的截止日从近到远排。全部数值以各校官网为准（2026 年 12 月 1 日逐个核对）；机构表只在与官网冲突的地方出现，用来提醒你别按它准备。</p>
+    <div class="me">
+      <span>你的雅思现分 <b>总分 6.5</b>（听 7.0 · 读 7.5 · 写 6.0 · 口 5.5）</span>
+      <span class="hot">重考 <b>12 月 19 日</b> · 珠海 UIC</span>
+      <span>现分已达标 <b>6 / 12</b></span>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <table>
+      <thead>
+        <tr><th class="c-school">学校</th><th class="c-major">专业</th><th class="c-ddl">截止日期</th><th class="c-ielts">雅思要求（官网）</th></tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td class="c-school"><div class="school">卡内基梅隆大学<span class="en">Carnegie Mellon · Heinz College</span></div></td>
+          <td class="c-major"><div class="major">人工智能系统管理硕士<span class="en">MS in AI Systems Management (AIM)</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 10 日</div><div class="ddl-round">R2 · 你定的轮次（周日）</div><div class="ddl-note">R1 已于 12 月 1 日截止（按计划跳过）；下一轮 R3 为 2 月 1 日</div><span class="days" data-deadline="2027-01-10">还剩 40 天</span></td>
+          <td class="c-ielts"><div class="req">总分 6.5</div><div class="req-note">小分：听 / 读 / 写 ≥ 6.5，口语 ≥ 6.0（官网建议总分 7.0）。可跨最多 4 次考试拼各科最高分；成绩超过 2 年必须重考</div><span class="tag no">未达标 · 写作 6.0、口语 5.5 差小分</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">约翰霍普金斯大学<span class="en">Johns Hopkins · Carey Business School</span></div></td>
+          <td class="c-major"><div class="major">信息系统与商业人工智能硕士<span class="en">MS in Information Systems and Artificial Intelligence for Business</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 13 日</div><div class="ddl-round">R2（周三）</div><div class="ddl-note">需要新办 F-1 签证：官网强烈建议 2 月 10 日（R3）前交，最晚 R4 3 月 10 日</div><span class="days" data-deadline="2027-01-13">还剩 43 天</span></td>
+          <td class="c-ielts"><div class="req">总分 7.0</div><div class="req-note">无小分要求（官网措辞为「偏好最低线」）</div><span class="tag no">未达标 · 差 0.5</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">康奈尔大学<span class="en">Cornell · Nolan School</span></div></td>
+          <td class="c-major"><div class="major">酒店管理硕士<span class="en">Master of Management in Hospitality (MMH)</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 15 日</div><div class="ddl-round">R2 · 你定的轮次（周五）</div><div class="ddl-note">R1 已于 12 月 1 日截止（按计划跳过）；国际生建议在前三轮内交，即 3 月 1 日前</div><span class="days" data-deadline="2027-01-15">还剩 45 天</span></td>
+          <td class="c-ielts"><div class="req">总分 ≥ 7.0</div><div class="req-note">无小分要求；成绩须在申请截止前 2 年内考取</div><span class="tag no">未达标 · 差 0.5</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">哥伦比亚大学<span class="en">Columbia · SPS</span></div></td>
+          <td class="c-major"><div class="major">战略传播硕士<span class="en">MS in Strategic Communication（全日制）</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 15 日</div><div class="ddl-round">Priority 轮（周五）</div><div class="ddl-note">Final 轮 5 月 1 日；国际生材料建议 3 月 15 日前交齐</div><span class="days" data-deadline="2027-01-15">还剩 45 天</span></td>
+          <td class="c-ielts"><div class="req">总分 7.0</div><div class="req-note">官网公布线，无小分要求；SPS 规定成绩有效期 2 年。机构表写的 7.5 + 写作/口语 7 在官网查无此文，递交前向 SPS 确认</div><span class="tag no">未达标 · 差 0.5</span> <span class="tag warn">要求待确认</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">新加坡国立大学<span class="en">NUS · SCALE</span></div></td>
+          <td class="c-major"><div class="major">人工智能与创新硕士<span class="en">MSc (Artificial Intelligence &amp; Innovation)</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 31 日</div><div class="ddl-round">申请关闭（周日）</div><div class="ddl-note">单一申请期，不分轮次，2026 年 11 月 1 日已开放</div><span class="days" data-deadline="2027-01-31">还剩 61 天</span></td>
+          <td class="c-ielts"><div class="req">总分 6.0</div><div class="req-note">无小分要求；成绩 2 年有效，申请时不得已过期</div><span class="tag ok">已达标 ✓</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">新加坡国立大学<span class="en">NUS · SCALE</span></div></td>
+          <td class="c-major"><div class="major">风险创业硕士<span class="en">MSc (Venture Creation)</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 31 日</div><div class="ddl-round">申请关闭（周日）</div><div class="ddl-note">单一申请期，滚动发 offer</div><span class="days" data-deadline="2027-01-31">还剩 61 天</span></td>
+          <td class="c-ielts"><div class="req">总分 6.0</div><div class="req-note">无小分要求——机构表写的口语/写作 ≥ 6 已从现行官网取消；成绩 2 年有效，申请时不得已过期</div><span class="tag ok">已达标 ✓</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">南洋理工大学<span class="en">NTU · Nanyang Business School</span></div></td>
+          <td class="c-major"><div class="major">管理学硕士<span class="en">Master in Management (MiM)</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 1 月 31 日</div><div class="ddl-round">R2（周日）</div><div class="ddl-note">下一轮 R3 为 3 月 31 日</div><span class="days" data-deadline="2027-01-31">还剩 61 天</span></td>
+          <td class="c-ielts"><div class="req">总分 ≥ 6.5</div><div class="req-note">无小分要求；成绩 2 年内有效</div><span class="tag ok">已达标 ✓（刚好踩线）</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">哥伦比亚大学<span class="en">Columbia · SPS</span></div></td>
+          <td class="c-major"><div class="major">技术管理硕士<span class="en">MS in Technology Management</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 2 月 15 日</div><div class="ddl-round">Priority 轮（周一）</div><div class="ddl-note">Final 轮 6 月 1 日；国际生材料建议 3 月 15 日前交齐</div><span class="days" data-deadline="2027-02-15">还剩 76 天</span></td>
+          <td class="c-ielts"><div class="req">总分 7.0</div><div class="req-note">无小分要求；SPS 规定成绩有效期 2 年</div><span class="tag no">未达标 · 差 0.5</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">新加坡国立大学<span class="en">NUS · CDE / ISEM</span></div></td>
+          <td class="c-major"><div class="major">技术与创新管理硕士<span class="en">MSc (Management of Technology and Innovation) · MOTI</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 2 月 28 日</div><div class="ddl-round">申请关闭（周日）</div><div class="ddl-note">单一申请期，2026 年 10 月 1 日已开放</div><span class="days" data-deadline="2027-02-28">还剩 89 天</span></td>
+          <td class="c-ielts"><div class="req">总分 6.0</div><div class="req-note">无小分要求；不接受雅思单科重考（整场重考不受影响）；成绩须在申请期开始时仍在 2 年有效期内</div><span class="tag ok">已达标 ✓</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">南洋理工大学<span class="en">NTU · PACE</span></div></td>
+          <td class="c-major"><div class="major">企业人工智能理学硕士<span class="en">MSc in Enterprise Artificial Intelligence</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 3 月 31 日</div><div class="ddl-round">申请关闭（周三）</div><div class="ddl-note">单一申请期，2026 年 9 月 1 日已开放；GATE 奖学金自动考虑的申请节点（11 月 30 日）已过</div><span class="days" data-deadline="2027-03-31">还剩 120 天</span></td>
+          <td class="c-ielts"><div class="req">总分 6.0</div><div class="req-note">无小分要求；成绩 2 年内有效</div><span class="tag ok">已达标 ✓</span></td>
+        </tr>
+
+        <tr>
+          <td class="c-school"><div class="school">香港中文大学<span class="en">CUHK · 新闻与传播学院</span></div></td>
+          <td class="c-major"><div class="major">人工智能与传播理学硕士<span class="en">MSc in Artificial Intelligence and Communication</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">2027 年 3 月 31 日</div><div class="ddl-round">申请截止（周三）</div><div class="ddl-note">不分轮次，滚动发 offer；官网对开放时间说法有冲突（学院 FAQ 称预计 2027 年 1 月开放），递交前再确认</div><span class="days" data-deadline="2027-03-31">还剩 120 天</span></td>
+          <td class="c-ielts"><div class="req">总分 7.0</div><div class="req-note">本专业自己的线，高于港中文全校通用线；无小分要求；成绩有效期按港中文研究生院通用规则为 2 年</div><span class="tag no">未达标 · 差 0.5</span> <span class="tag warn">机构表写 6.5，是错的</span></td>
+        </tr>
+
+        <tr class="done-row">
+          <td class="c-school"><div class="school">香港大学<span class="en">HKU · Business School</span></div></td>
+          <td class="c-major"><div class="major">商业人工智能硕士<span class="en">Master of Artificial Intelligence in Business (MAIB)</span></div></td>
+          <td class="c-ddl"><div class="ddl-date">已提交 ✓</div><div class="ddl-round">R1 已递交（含推荐信），不用再赶</div><div class="ddl-note">后续轮次与你无关</div></td>
+          <td class="c-ielts"><div class="req">总分 6.0</div><div class="req-note">任一小分不得低于 5.5；不接受雅思单科重考；成绩须为入学年 9 月 1 日往前 2 年内考取</div><span class="tag ok">已达标 ✓</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <section class="notes">
+    <h2>和机构表对不上的，只有这 3 处</h2>
+    <ul>
+      <li><span class="red">港中文 人工智能与传播：机构表 6.5 → 官网实际 7.0。</span>6.5 只是港中文研究生院的全校通用线，这个专业自己定的是 7.0。按 6.5 准备会直接不合格。</li>
+      <li><b>哥大 战略传播：机构表 7.5 + 写作/口语 7 → 官网查无此文。</b>哥大 SPS 官网公布的线是总分 7.0、无小分；7.5 只出现在聚合站和一则转发的邮件里。两个数字都别全信，递交前直接问 SPS 招生办。</li>
+      <li><b>NUS 风险创业：机构表「口语、写作 ≥ 6」→ 已取消（对你有利）。</b>现行官网只看总分 6.0，你的口语 5.5 不再是障碍，NUS 三个专业现分全部达标。</li>
+      <li><b>机构表没写、但官网有的两条规则：</b>① 雅思单科重考（OSR）——港大和 NUS MOTI 在官网明确写了不接受，其余学校官网未表态；② 成绩有效期——多数学校官网定为 2 年，已逐行写进上表对应专业。</li>
+    </ul>
+  </section>
+
+  <details class="src">
+    <summary>官网出处（2026-12-01 逐个核对）</summary>
+    <ul>
+      <li>CMU AIM：<a href="https://www.heinz.cmu.edu/programs/artificial-intelligence-masters/admissions-how-to-apply" target="_blank" rel="noopener">heinz.cmu.edu/…/admissions-how-to-apply</a> · <a href="https://www.heinz.cmu.edu/admissions/checklist/exam-results" target="_blank" rel="noopener">雅思要求页</a></li>
+      <li>JHU Carey：<a href="https://carey.jhu.edu/admissions/deadlines" target="_blank" rel="noopener">carey.jhu.edu/admissions/deadlines</a> · <a href="https://carey.jhu.edu/admissions/international-applicants" target="_blank" rel="noopener">雅思要求页</a></li>
+      <li>Cornell MMH：<a href="https://business.cornell.edu/admissions/graduate/mmh/" target="_blank" rel="noopener">business.cornell.edu/admissions/graduate/mmh/</a>（官网截止页只印月/日，Fall 2027 按其申请周期判定）</li>
+      <li>Columbia 战略传播 / 技术管理：<a href="https://sps.columbia.edu/admissions/masters-degree-applicants#application-requirements" target="_blank" rel="noopener">sps.columbia.edu/admissions/masters-degree-applicants</a> · <a href="https://sps.columbia.edu/academics/masters/strategic-communication/admissions" target="_blank" rel="noopener">战略传播</a> · <a href="https://sps.columbia.edu/academics/masters/technology-management/admissions" target="_blank" rel="noopener">技术管理</a></li>
+      <li>NUS 人工智能与创新：<a href="https://scale.nus.edu.sg/programmes/graduate/msc-(artificial-intelligence-innovation)" target="_blank" rel="noopener">scale.nus.edu.sg/…/msc-(artificial-intelligence-innovation)</a></li>
+      <li>NUS 风险创业：<a href="https://scale.nus.edu.sg/programmes/graduate/msc-(venture-creation)" target="_blank" rel="noopener">scale.nus.edu.sg/…/msc-(venture-creation)</a></li>
+      <li>NUS MOTI：<a href="https://cde.nus.edu.sg/graduate/graduate-programmes-by-coursework/application-period/" target="_blank" rel="noopener">cde.nus.edu.sg/…/application-period/</a> · <a href="https://cde.nus.edu.sg/graduate/graduate-programmes-by-coursework/admission-requirement/" target="_blank" rel="noopener">雅思要求页</a></li>
+      <li>NTU 管理学 MiM：<a href="https://www.ntu.edu.sg/business/admissions/graduate-studies/master-in-management/admissions" target="_blank" rel="noopener">ntu.edu.sg/business/…/master-in-management/admissions</a></li>
+      <li>NTU 企业人工智能：<a href="https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-enterprise-artificial-intelligence" target="_blank" rel="noopener">ntu.edu.sg/…/master-of-science-in-enterprise-artificial-intelligence</a> · <a href="https://www.ntu.edu.sg/admissions/graduate/cwadmissionguide" target="_blank" rel="noopener">申请期指南</a></li>
+      <li>港中文 人工智能与传播：<a href="https://aicomm.com.cuhk.edu.hk/admission/" target="_blank" rel="noopener">aicomm.com.cuhk.edu.hk/admission/</a> · <a href="https://www.gs.cuhk.edu.hk/programmes/social-science/msc-artificial-intelligence-and-communication" target="_blank" rel="noopener">雅思要求页</a></li>
+      <li>HKU MAIB：<a href="https://portal.hku.hk/tpg-admissions/programme-details?mode=1&programme=master-of-artificial-intelligence-in-business-hkubs" target="_blank" rel="noopener">portal.hku.hk/tpg-admissions/…MAIB</a></li>
+    </ul>
+  </details>
+
+  <p class="foot">「还剩 X 天」按你打开这页的当天自动计算。学校随时可能改页，递交前点开对应官网链接再复核一次。学费与排名本次未核。</p>
+
+</div>
+<script>
+(function(){
+  var now = new Date(); now.setHours(0,0,0,0);
+  document.querySelectorAll('.days[data-deadline]').forEach(function(el){
+    var parts = el.getAttribute('data-deadline').split('-');
+    var d = new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var diff = Math.round((d - now) / 86400000);
+    if (diff < 0) { el.textContent = '已截止'; el.classList.add('done'); return; }
+    if (diff === 0) { el.textContent = '今天截止'; el.classList.add('soon'); return; }
+    el.textContent = '还剩 ' + diff + ' 天';
+    if (diff <= 45) el.classList.add('soon');
+    else if (diff <= 90) el.classList.add('mid');
+  });
+})();
+</script>
+</body>
+</html>
